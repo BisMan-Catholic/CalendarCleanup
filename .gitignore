@@ -1,6 +1,8 @@
 .DS_Store
 *.app
 *.xcarchive
+*.xcodeproj
+*.p8
 xcuserdata/
 DerivedData/
 build/

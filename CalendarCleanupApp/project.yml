@@ -12,9 +12,9 @@ packages:
     from: "2.10.1"
 settings:
   base:
-    DEVELOPMENT_TEAM: GV6ATLNHPQ
+    DEVELOPMENT_TEAM: "YOUR_TEAM_ID"
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "1.0"
+    MARKETING_VERSION: "1.0.0"
     CURRENT_PROJECT_VERSION: "1"
     DEAD_CODE_STRIPPING: YES
     ENABLE_USER_SCRIPT_SANDBOXING: YES
@@ -54,7 +54,7 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.calendarcleanup.CalendarCleanup
         PRODUCT_NAME: "Calendar Cleanup"
         SDKROOT: macosx
-  CalendarCleanup App Store:
+  CalendarCleanupAppStore:
     type: application
     platform: auto
     sources:
@@ -101,7 +101,7 @@ schemes:
     build:
       targets:
         CalendarCleanup: all
-  CalendarCleanup App Store:
+  CalendarCleanupAppStore:
     build:
       targets:
-        CalendarCleanup App Store: all
+        CalendarCleanupAppStore: all

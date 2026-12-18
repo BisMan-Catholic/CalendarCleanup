@@ -20,8 +20,8 @@ jobs:
     with:
       version: ${{ inputs.version }}
       targets: |
-        CalendarCleanup App Store macOS
-        CalendarCleanup App Store iOS
+        CalendarCleanupAppStore macOS
+        CalendarCleanupAppStore iOS
       working-directory: CalendarCleanupApp
       project: CalendarCleanup.xcodeproj
       archive-signing: automatic

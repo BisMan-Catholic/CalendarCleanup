@@ -15,8 +15,8 @@ jobs:
     with:
       targets: |
         CalendarCleanup macOS
-        CalendarCleanup App Store macOS
-        CalendarCleanup App Store iOS
+        CalendarCleanupAppStore macOS
+        CalendarCleanupAppStore iOS
       working-directory: CalendarCleanupApp
       project: CalendarCleanup.xcodeproj
       runner: macos-26
