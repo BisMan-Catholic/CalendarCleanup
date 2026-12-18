@@ -1,0 +1,22 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    uses: BisMan-Catholic/.github/.github/workflows/app-build.yml@main
+    with:
+      targets: |
+        CalendarCleanup macOS
+        CalendarCleanup App Store macOS
+        CalendarCleanup App Store iOS
+      working-directory: CalendarCleanupApp
+      project: CalendarCleanup.xcodeproj
+      runner: macos-26

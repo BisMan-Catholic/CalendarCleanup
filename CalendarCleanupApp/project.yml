@@ -1,0 +1,107 @@
+name: CalendarCleanup
+options:
+  bundleIdPrefix: com.calendarcleanup
+  deploymentTarget:
+    macOS: "14.0"
+    iOS: "17.0"
+  xcodeVersion: "26.0"
+  createIntermediateGroups: true
+packages:
+  Sparkle:
+    url: https://github.com/sparkle-project/Sparkle
+    from: "2.10.1"
+settings:
+  base:
+    DEVELOPMENT_TEAM: GV6ATLNHPQ
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEAD_CODE_STRIPPING: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: YES
+    STRING_CATALOG_GENERATE_SYMBOLS: YES
+targets:
+  CalendarCleanup:
+    type: application
+    platform: macOS
+    sources:
+      - path: CalendarCleanup
+        excludes:
+          - "**/*.DS_Store"
+          - "Info.plist"
+          - "AppStore-Info.plist"
+          - "AppStore-iOS-Info.plist"
+          - "CalendarCleanup.entitlements"
+          - "AppStore.entitlements"
+    dependencies:
+      - package: Sparkle
+    settings:
+      base:
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CLANG_ENABLE_OBJC_WEAK: YES
+        CODE_SIGN_ENTITLEMENTS: CalendarCleanup/CalendarCleanup.entitlements
+        CODE_SIGN_STYLE: Automatic
+        COMBINE_HIDPI_IMAGES: YES
+        ENABLE_HARDENED_RUNTIME: YES
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: CalendarCleanup/Info.plist
+        INFOPLIST_KEY_CFBundleDisplayName: "Calendar Cleanup"
+        INFOPLIST_KEY_LSApplicationCategoryType: "public.app-category.utilities"
+        LD_RUNPATH_SEARCH_PATHS:
+          - "$(inherited)"
+          - "@executable_path/../Frameworks"
+        MACOSX_DEPLOYMENT_TARGET: "14.0"
+        PRODUCT_BUNDLE_IDENTIFIER: com.calendarcleanup.CalendarCleanup
+        PRODUCT_NAME: "Calendar Cleanup"
+        SDKROOT: macosx
+  CalendarCleanup App Store:
+    type: application
+    platform: auto
+    sources:
+      - path: CalendarCleanup
+        excludes:
+          - "**/*.DS_Store"
+          - "Info.plist"
+          - "AppStore-Info.plist"
+          - "AppStore-iOS-Info.plist"
+          - "CalendarCleanup.entitlements"
+          - "AppStore.entitlements"
+    settings:
+      base:
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CLANG_ENABLE_OBJC_WEAK: YES
+        "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": CalendarCleanup/AppStore.entitlements
+        CODE_SIGN_STYLE: Automatic
+        COMBINE_HIDPI_IMAGES: YES
+        CONFIGURATION_BUILD_DIR: "$(BUILD_DIR)/$(CONFIGURATION)-appstore$(EFFECTIVE_PLATFORM_NAME)"
+        ENABLE_HARDENED_RUNTIME: YES
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: CalendarCleanup/AppStore-Info.plist
+        "INFOPLIST_FILE[sdk=iphone*]": CalendarCleanup/AppStore-iOS-Info.plist
+        INFOPLIST_KEY_CFBundleDisplayName: "Calendar Cleanup"
+        INFOPLIST_KEY_LSApplicationCategoryType: "public.app-category.utilities"
+        IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+        MACOSX_DEPLOYMENT_TARGET: "14.0"
+        LD_RUNPATH_SEARCH_PATHS:
+          - "$(inherited)"
+          - "@executable_path/../Frameworks"
+        "LD_RUNPATH_SEARCH_PATHS[sdk=iphone*]":
+          - "$(inherited)"
+          - "@executable_path/Frameworks"
+        PRODUCT_BUNDLE_IDENTIFIER: com.donavanbecker.CalendarCleanupMac
+        PRODUCT_NAME: "Calendar Cleanup"
+        SDKROOT: auto
+        SUPPORTED_PLATFORMS: "iphoneos iphonesimulator macosx"
+        SUPPORTS_MACCATALYST: NO
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+        SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO
+        TARGETED_DEVICE_FAMILY: "1,2"
+schemes:
+  CalendarCleanup:
+    build:
+      targets:
+        CalendarCleanup: all
+  CalendarCleanup App Store:
+    build:
+      targets:
+        CalendarCleanup App Store: all

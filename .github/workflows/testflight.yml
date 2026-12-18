@@ -1,0 +1,29 @@
+name: TestFlight
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Marketing version (blank = the one in project.yml)
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  testflight:
+    uses: BisMan-Catholic/.github/.github/workflows/app-testflight.yml@main
+    with:
+      version: ${{ inputs.version }}
+      targets: |
+        CalendarCleanup App Store macOS
+        CalendarCleanup App Store iOS
+      working-directory: CalendarCleanupApp
+      project: CalendarCleanup.xcodeproj
+      archive-signing: automatic
+      runner: macos-26
+    secrets: inherit

@@ -3,78 +3,62 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 56;
+	objectVersion = 77;
 	objects = {
 
 /* Begin PBXBuildFile section */
-		A10000000000000000000001 /* CalendarCleanup.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000001 /* CalendarCleanup.swift */; };
-		A10000000000000000000002 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000002 /* Assets.xcassets */; };
-		A10000000000000000000003 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000003 /* PrivacyInfo.xcprivacy */; };
-		A10000000000000000000004 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = AB0000000000000000000001 /* Sparkle */; };
-		A10000000000000000000011 /* CalendarCleanup.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000001 /* CalendarCleanup.swift */; };
-		A10000000000000000000012 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000002 /* Assets.xcassets */; };
-		A10000000000000000000013 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000003 /* PrivacyInfo.xcprivacy */; };
+		07851328219EA35FCA719F64 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = 6CA1302FF335E5EF72934E2B /* Sparkle */; };
+		0F4519B98863133A6404AE74 /* CalendarCleanup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20B5F09370F799822D9B6246 /* CalendarCleanup.swift */; };
+		7B7CAE53ACDEAB0244896B7B /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 324C320D664E45250B18D0A6 /* PrivacyInfo.xcprivacy */; };
+		9D58FD55999D6DB667918015 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 324C320D664E45250B18D0A6 /* PrivacyInfo.xcprivacy */; };
+		B792C836247A6E775C54744B /* CalendarCleanup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20B5F09370F799822D9B6246 /* CalendarCleanup.swift */; };
+		E218AB4F1519F14E3FCB0E46 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13DCD28522B7BD6AAF12F68A /* Assets.xcassets */; };
+		F30BA0463B75A31C1D8112D9 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13DCD28522B7BD6AAF12F68A /* Assets.xcassets */; };
 /* End PBXBuildFile section */
 
-
 /* Begin PBXFileReference section */
-		A20000000000000000000001 /* CalendarCleanup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarCleanup.swift; sourceTree = "<group>"; };
-		A20000000000000000000002 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		A20000000000000000000003 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
-		A20000000000000000000004 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		A20000000000000000000005 /* CalendarCleanup.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = CalendarCleanup.entitlements; sourceTree = "<group>"; };
-		A20000000000000000000006 /* Calendar Cleanup.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Calendar Cleanup.app"; sourceTree = BUILT_PRODUCTS_DIR; };
-		A20000000000000000000007 /* Calendar Cleanup.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Calendar Cleanup.app"; sourceTree = BUILT_PRODUCTS_DIR; };
-		A20000000000000000000008 /* AppStore.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = AppStore.entitlements; sourceTree = "<group>"; };
-		A20000000000000000000009 /* AppStore-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "AppStore-Info.plist"; sourceTree = "<group>"; };
+		13DCD28522B7BD6AAF12F68A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		20B5F09370F799822D9B6246 /* CalendarCleanup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarCleanup.swift; sourceTree = "<group>"; };
+		266B875A289D4D7C38515736 /* CalendarCleanup App Store.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = "CalendarCleanup App Store.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		289519D48A926D442B694F46 /* CalendarCleanup.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CalendarCleanup.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		324C320D664E45250B18D0A6 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		A30000000000000000000001 /* Frameworks */ = {
+		3D90FD6B75D9A241CD5C21E3 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A10000000000000000000004 /* Sparkle in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		A30000000000000000000002 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
+				07851328219EA35FCA719F64 /* Sparkle in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		A40000000000000000000001 = {
+		07D873FD794B2C3AF6D58209 /* CalendarCleanup */ = {
 			isa = PBXGroup;
 			children = (
-				A40000000000000000000002 /* CalendarCleanup */,
-				A40000000000000000000003 /* Products */,
-			);
-			sourceTree = "<group>";
-		};
-		A40000000000000000000002 /* CalendarCleanup */ = {
-			isa = PBXGroup;
-			children = (
-				A20000000000000000000001 /* CalendarCleanup.swift */,
-				A20000000000000000000002 /* Assets.xcassets */,
-				A20000000000000000000003 /* PrivacyInfo.xcprivacy */,
-				A20000000000000000000004 /* Info.plist */,
-				A20000000000000000000005 /* CalendarCleanup.entitlements */,
-				A20000000000000000000009 /* AppStore-Info.plist */,
-				A20000000000000000000008 /* AppStore.entitlements */,
+				13DCD28522B7BD6AAF12F68A /* Assets.xcassets */,
+				20B5F09370F799822D9B6246 /* CalendarCleanup.swift */,
+				324C320D664E45250B18D0A6 /* PrivacyInfo.xcprivacy */,
 			);
 			path = CalendarCleanup;
 			sourceTree = "<group>";
 		};
-		A40000000000000000000003 /* Products */ = {
+		A440A1EAF96AA42AF4410023 = {
 			isa = PBXGroup;
 			children = (
-				A20000000000000000000006 /* Calendar Cleanup.app */,
-				A20000000000000000000007 /* Calendar Cleanup.app */,
+				07D873FD794B2C3AF6D58209 /* CalendarCleanup */,
+				DF4BDAB7D0F4203042A0851F /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		DF4BDAB7D0F4203042A0851F /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				266B875A289D4D7C38515736 /* CalendarCleanup App Store.app */,
+				289519D48A926D442B694F46 /* CalendarCleanup.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -82,13 +66,31 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		A50000000000000000000001 /* CalendarCleanup */ = {
+		E30081B00DFDDD58B549FB1D /* CalendarCleanup App Store */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = A80000000000000000000002 /* Build configuration list for PBXNativeTarget "CalendarCleanup" */;
+			buildConfigurationList = 9BF744F7109F581516A55654 /* Build configuration list for PBXNativeTarget "CalendarCleanup App Store" */;
 			buildPhases = (
-				A60000000000000000000001 /* Sources */,
-				A30000000000000000000001 /* Frameworks */,
-				A60000000000000000000002 /* Resources */,
+				3FD05E37456720544E965DB7 /* Sources */,
+				D3221B6DE8E55617D84990A0 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "CalendarCleanup App Store";
+			packageProductDependencies = (
+			);
+			productName = "CalendarCleanup App Store";
+			productReference = 266B875A289D4D7C38515736 /* CalendarCleanup App Store.app */;
+			productType = "com.apple.product-type.application";
+		};
+		E9EC35006ECEE223B1892C30 /* CalendarCleanup */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 64899E22462B9B654A570834 /* Build configuration list for PBXNativeTarget "CalendarCleanup" */;
+			buildPhases = (
+				EF942F3CB2821A07CA270E55 /* Sources */,
+				CB596601949D2D0D1ECEB715 /* Resources */,
+				3D90FD6B75D9A241CD5C21E3 /* Frameworks */,
 			);
 			buildRules = (
 			);
@@ -96,121 +98,162 @@
 			);
 			name = CalendarCleanup;
 			packageProductDependencies = (
-				AB0000000000000000000001 /* Sparkle */,
+				6CA1302FF335E5EF72934E2B /* Sparkle */,
 			);
 			productName = CalendarCleanup;
-			productReference = A20000000000000000000006 /* Calendar Cleanup.app */;
-			productType = "com.apple.product-type.application";
-		};
-		A50000000000000000000002 /* CalendarCleanup App Store */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = A80000000000000000000003 /* Build configuration list for PBXNativeTarget "CalendarCleanup App Store" */;
-			buildPhases = (
-				A60000000000000000000011 /* Sources */,
-				A30000000000000000000002 /* Frameworks */,
-				A60000000000000000000012 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-			);
-			name = "CalendarCleanup App Store";
-			productName = CalendarCleanup;
-			productReference = A20000000000000000000007 /* Calendar Cleanup.app */;
+			productReference = 289519D48A926D442B694F46 /* CalendarCleanup.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		A70000000000000000000001 /* Project object */ = {
+		35D6AF0D4046A96090885C92 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
-				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 1600;
-				LastUpgradeCheck = 2720;
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 2600;
 				TargetAttributes = {
-					A50000000000000000000001 = {
-						CreatedOnToolsVersion = 16.0;
+					E30081B00DFDDD58B549FB1D = {
+						DevelopmentTeam = GV6ATLNHPQ;
+						ProvisioningStyle = Automatic;
 					};
-					A50000000000000000000002 = {
-						CreatedOnToolsVersion = 16.0;
+					E9EC35006ECEE223B1892C30 = {
+						DevelopmentTeam = GV6ATLNHPQ;
+						ProvisioningStyle = Automatic;
 					};
 				};
 			};
-			buildConfigurationList = A80000000000000000000001 /* Build configuration list for PBXProject "CalendarCleanup" */;
-			compatibilityVersion = "Xcode 14.0";
+			buildConfigurationList = B305AFD34D971686F77C8856 /* Build configuration list for PBXProject "CalendarCleanup" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
-				en,
 				Base,
+				en,
 			);
-			mainGroup = A40000000000000000000001;
+			mainGroup = A440A1EAF96AA42AF4410023;
+			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				AA0000000000000000000001 /* XCRemoteSwiftPackageReference "Sparkle" */,
+				555FD2E6E1659B90E18FF7F4 /* XCRemoteSwiftPackageReference "Sparkle" */,
 			);
-			productRefGroup = A40000000000000000000003 /* Products */;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = DF4BDAB7D0F4203042A0851F /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				A50000000000000000000001 /* CalendarCleanup */,
-				A50000000000000000000002 /* CalendarCleanup App Store */,
+				E9EC35006ECEE223B1892C30 /* CalendarCleanup */,
+				E30081B00DFDDD58B549FB1D /* CalendarCleanup App Store */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		A60000000000000000000002 /* Resources */ = {
+		CB596601949D2D0D1ECEB715 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A10000000000000000000002 /* Assets.xcassets in Resources */,
-				A10000000000000000000003 /* PrivacyInfo.xcprivacy in Resources */,
+				E218AB4F1519F14E3FCB0E46 /* Assets.xcassets in Resources */,
+				7B7CAE53ACDEAB0244896B7B /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		A60000000000000000000012 /* Resources */ = {
+		D3221B6DE8E55617D84990A0 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A10000000000000000000012 /* Assets.xcassets in Resources */,
-				A10000000000000000000013 /* PrivacyInfo.xcprivacy in Resources */,
+				F30BA0463B75A31C1D8112D9 /* Assets.xcassets in Resources */,
+				9D58FD55999D6DB667918015 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		A60000000000000000000001 /* Sources */ = {
+		3FD05E37456720544E965DB7 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A10000000000000000000001 /* CalendarCleanup.swift in Sources */,
+				0F4519B98863133A6404AE74 /* CalendarCleanup.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		A60000000000000000000011 /* Sources */ = {
+		EF942F3CB2821A07CA270E55 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A10000000000000000000011 /* CalendarCleanup.swift in Sources */,
+				B792C836247A6E775C54744B /* CalendarCleanup.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
-		A90000000000000000000001 /* Debug */ = {
+		4B1EE39A73AD3C457A8A2D8D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CODE_SIGN_ENTITLEMENTS = CalendarCleanup/CalendarCleanup.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = CalendarCleanup/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Calendar Cleanup";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.calendarcleanup.CalendarCleanup;
+				PRODUCT_NAME = "Calendar Cleanup";
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		9BA1787F9C078E33F12144C5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CODE_SIGN_ENTITLEMENTS = CalendarCleanup/CalendarCleanup.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = CalendarCleanup/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Calendar Cleanup";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.calendarcleanup.CalendarCleanup;
+				PRODUCT_NAME = "Calendar Cleanup";
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		B1661833BF65127418A093A2 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
 				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
 				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
 				CLANG_WARN_BOOL_CONVERSION = YES;
 				CLANG_WARN_COMMA = YES;
 				CLANG_WARN_CONSTANT_CONVERSION = YES;
 				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
 				CLANG_WARN_EMPTY_BODY = YES;
 				CLANG_WARN_ENUM_CONVERSION = YES;
 				CLANG_WARN_INFINITE_RECURSION = YES;
@@ -218,47 +261,105 @@
 				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
 				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
 				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
 				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
 				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
 				CLANG_WARN_STRICT_PROTOTYPES = YES;
 				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
 				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = GV6ATLNHPQ;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
-				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
-				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
-				SDKROOT = macosx;
+				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
 			};
 			name = Debug;
 		};
-		A90000000000000000000002 /* Release */ = {
+		BCC0CD61971AB656EC33355F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = CalendarCleanup/AppStore.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CONFIGURATION_BUILD_DIR = "$(BUILD_DIR)/$(CONFIGURATION)-appstore$(EFFECTIVE_PLATFORM_NAME)";
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "CalendarCleanup/AppStore-Info.plist";
+				"INFOPLIST_FILE[sdk=iphone*]" = "CalendarCleanup/AppStore-iOS-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Calendar Cleanup";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				"LD_RUNPATH_SEARCH_PATHS[sdk=iphone*]" = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.donavanbecker.CalendarCleanupMac;
+				PRODUCT_NAME = "Calendar Cleanup";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		D9A1D463AB1D891F025D9A39 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
 				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
 				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
 				CLANG_WARN_BOOL_CONVERSION = YES;
 				CLANG_WARN_COMMA = YES;
 				CLANG_WARN_CONSTANT_CONVERSION = YES;
 				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
 				CLANG_WARN_EMPTY_BODY = YES;
 				CLANG_WARN_ENUM_CONVERSION = YES;
 				CLANG_WARN_INFINITE_RECURSION = YES;
@@ -266,86 +367,44 @@
 				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
 				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
 				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
 				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
 				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
 				CLANG_WARN_STRICT_PROTOTYPES = YES;
 				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
 				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = GV6ATLNHPQ;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
-				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
-				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				SDKROOT = macosx;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
-			};
-			name = Release;
-		};
-		A90000000000000000000003 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CLANG_ENABLE_OBJC_WEAK = YES;
-				CODE_SIGN_ENTITLEMENTS = CalendarCleanup/CalendarCleanup.entitlements;
-				CODE_SIGN_STYLE = Automatic;
-				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
-				DEAD_CODE_STRIPPING = YES;
-				ENABLE_HARDENED_RUNTIME = YES;
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = CalendarCleanup/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Calendar Cleanup";
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.calendarcleanup.CalendarCleanup;
-				PRODUCT_NAME = "Calendar Cleanup";
-				SWIFT_VERSION = 5.0;
-			};
-			name = Debug;
-		};
-		A90000000000000000000004 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CLANG_ENABLE_OBJC_WEAK = YES;
-				CODE_SIGN_ENTITLEMENTS = CalendarCleanup/CalendarCleanup.entitlements;
-				CODE_SIGN_STYLE = Automatic;
-				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
-				DEAD_CODE_STRIPPING = YES;
-				ENABLE_HARDENED_RUNTIME = YES;
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = CalendarCleanup/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Calendar Cleanup";
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.calendarcleanup.CalendarCleanup;
-				PRODUCT_NAME = "Calendar Cleanup";
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 5.0;
 			};
 			name = Release;
 		};
-		A90000000000000000000005 /* Debug */ = {
+		EEFCAE8254ED9BDA5F971777 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -354,15 +413,13 @@
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CONFIGURATION_BUILD_DIR = "$(BUILD_DIR)/$(CONFIGURATION)-appstore$(EFFECTIVE_PLATFORM_NAME)";
-				CURRENT_PROJECT_VERSION = 1;
-				DEAD_CODE_STRIPPING = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = "CalendarCleanup/AppStore-Info.plist";
 				"INFOPLIST_FILE[sdk=iphone*]" = "CalendarCleanup/AppStore-iOS-Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				INFOPLIST_KEY_CFBundleDisplayName = "Calendar Cleanup";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -371,7 +428,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.donavanbecker.CalendarCleanupMac;
 				PRODUCT_NAME = "Calendar Cleanup";
 				SDKROOT = auto;
@@ -379,46 +436,6 @@
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Debug;
-		};
-		A90000000000000000000006 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CLANG_ENABLE_OBJC_WEAK = YES;
-				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = CalendarCleanup/AppStore.entitlements;
-				CODE_SIGN_STYLE = Automatic;
-				COMBINE_HIDPI_IMAGES = YES;
-				CONFIGURATION_BUILD_DIR = "$(BUILD_DIR)/$(CONFIGURATION)-appstore$(EFFECTIVE_PLATFORM_NAME)";
-				CURRENT_PROJECT_VERSION = 1;
-				DEAD_CODE_STRIPPING = YES;
-				ENABLE_HARDENED_RUNTIME = YES;
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = "CalendarCleanup/AppStore-Info.plist";
-				"INFOPLIST_FILE[sdk=iphone*]" = "CalendarCleanup/AppStore-iOS-Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				INFOPLIST_KEY_CFBundleDisplayName = "Calendar Cleanup";
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-				);
-				"LD_RUNPATH_SEARCH_PATHS[sdk=iphone*]" = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.donavanbecker.CalendarCleanupMac;
-				PRODUCT_NAME = "Calendar Cleanup";
-				SDKROOT = auto;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
-				SUPPORTS_MACCATALYST = NO;
-				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
-				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
-				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
@@ -426,37 +443,37 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		A80000000000000000000001 /* Build configuration list for PBXProject "CalendarCleanup" */ = {
+		64899E22462B9B654A570834 /* Build configuration list for PBXNativeTarget "CalendarCleanup" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				A90000000000000000000001 /* Debug */,
-				A90000000000000000000002 /* Release */,
+				9BA1787F9C078E33F12144C5 /* Debug */,
+				4B1EE39A73AD3C457A8A2D8D /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = Debug;
 		};
-		A80000000000000000000002 /* Build configuration list for PBXNativeTarget "CalendarCleanup" */ = {
+		9BF744F7109F581516A55654 /* Build configuration list for PBXNativeTarget "CalendarCleanup App Store" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				A90000000000000000000003 /* Debug */,
-				A90000000000000000000004 /* Release */,
+				BCC0CD61971AB656EC33355F /* Debug */,
+				EEFCAE8254ED9BDA5F971777 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = Debug;
 		};
-		A80000000000000000000003 /* Build configuration list for PBXNativeTarget "CalendarCleanup App Store" */ = {
+		B305AFD34D971686F77C8856 /* Build configuration list for PBXProject "CalendarCleanup" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				A90000000000000000000005 /* Debug */,
-				A90000000000000000000006 /* Release */,
+				B1661833BF65127418A093A2 /* Debug */,
+				D9A1D463AB1D891F025D9A39 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		AA0000000000000000000001 /* XCRemoteSwiftPackageReference "Sparkle" */ = {
+		555FD2E6E1659B90E18FF7F4 /* XCRemoteSwiftPackageReference "Sparkle" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/sparkle-project/Sparkle";
 			requirement = {
@@ -467,12 +484,12 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		AB0000000000000000000001 /* Sparkle */ = {
+		6CA1302FF335E5EF72934E2B /* Sparkle */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = AA0000000000000000000001 /* XCRemoteSwiftPackageReference "Sparkle" */;
+			package = 555FD2E6E1659B90E18FF7F4 /* XCRemoteSwiftPackageReference "Sparkle" */;
 			productName = Sparkle;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
-	rootObject = A70000000000000000000001 /* Project object */;
+	rootObject = 35D6AF0D4046A96090885C92 /* Project object */;
 }
