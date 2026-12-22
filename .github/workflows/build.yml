@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    # Wednesdays, to catch new Xcode and SDK releases on the runner.
+    - cron: "17 9 * * 3"
   workflow_dispatch:
 
 permissions:
