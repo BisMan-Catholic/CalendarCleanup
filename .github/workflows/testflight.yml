@@ -10,6 +10,11 @@ on:
         description: Marketing version (blank = the one in project.yml)
         required: false
         type: string
+      platforms:
+        description: Which apps to upload
+        type: choice
+        default: all
+        options: [all, iOS, macOS]
 
 permissions:
   contents: read
@@ -22,6 +27,9 @@ jobs:
       targets: |
         CalendarCleanupAppStore macOS
         CalendarCleanupAppStore iOS
+      only: ${{ inputs.platforms }}
+      # Both apps in one job, so a run needs only one free macOS runner.
+      one-runner: true
       working-directory: CalendarCleanupApp
       project: CalendarCleanup.xcodeproj
       runner: macos-26
