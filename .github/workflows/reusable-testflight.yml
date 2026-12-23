@@ -1,0 +1,456 @@
+# Archives the app and uploads it to TestFlight. Called by testflight.yml.
+#
+# 1. Release check (tags only): the tag matches MARKETING_VERSION, CHANGELOG.md
+#    has a dated section for it, and the tagged commit is on main.
+# 2. Archive and upload, one job per "Scheme Platform" line in `targets` or,
+#    with `one-runner: true`, one job that does them in turn. The build number
+#    is the workflow run number.
+#
+# The archive is signed ad hoc, and the export signs it with Apple's
+# cloud-managed distribution certificate, so no Apple Development certificate
+# is made or revoked. `archive-signing: automatic` instead makes a development
+# certificate on each runner (unless SIGNING_CERTIFICATES_P12 holds a saved
+# one) and revokes it afterwards.
+#
+# Copied from the organization's shared workflows, which a public repository
+# can't call while they're private. Fixes made there have to be copied here.
+
+name: Reusable TestFlight
+
+on:
+  workflow_call:
+    inputs:
+      version:
+        description: Marketing version for a manual run. Blank uses project.yml.
+        type: string
+        default: ""
+      targets:
+        description: >-
+          One "Scheme Platform" pair per line to archive and upload (iOS,
+          macOS, tvOS, visionOS). A watchOS app ships inside the iOS app. Add
+          "optional" as a third word for an upload whose failure shouldn't fail
+          the run. Blank uploads the scheme named after the repository for iOS.
+        type: string
+        default: ""
+      only:
+        description: Upload just this platform (for example from a manual run's choice). Blank or "all" uploads every target.
+        type: string
+        default: ""
+      working-directory:
+        description: The folder with project.yml, when the app isn't at the top of the repository (for example ios).
+        type: string
+        default: "."
+      project:
+        description: The generated .xcodeproj, in working-directory. Default is <repository name>.xcodeproj.
+        type: string
+        default: ""
+      archive-signing:
+        description: >-
+          ad-hoc (the archive is signed ad hoc, with its entitlements, and the
+          export signs it for the App Store; no certificate is made) or
+          automatic (Xcode signs the archive, making a development certificate
+          that the job then revokes).
+        type: string
+        default: "ad-hoc"
+      one-runner:
+        description: >-
+          Archive and upload every target in turn in one job, so a run needs
+          one free macOS runner instead of one per target. One target failing
+          doesn't stop the others.
+        type: boolean
+        default: false
+      embedded-watch-app:
+        description: Fail the iOS upload if the archive has no Apple Watch app inside.
+        type: boolean
+        default: false
+      runner:
+        description: The macOS runner with Xcode 27.
+        type: string
+        default: "xcode-27"
+    outputs:
+      version:
+        description: The marketing version that was uploaded.
+        value: ${{ jobs.check.outputs.version }}
+    secrets:
+      ASC_KEY_ID:
+        required: false
+      ASC_ISSUER_ID:
+        required: false
+      ASC_KEY_P8:
+        required: false
+      APPLE_TEAM_ID:
+        required: false
+      SIGNING_CERTIFICATES_P12:
+        required: false
+      SIGNING_CERTIFICATES_PASSWORD:
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Release check
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      matrix: ${{ steps.version.outputs.matrix }}
+      project: ${{ steps.version.outputs.project }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Work out version and targets
+        id: version
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+          APP_DIR: ${{ inputs.working-directory }}
+          TARGETS: ${{ inputs.targets }}
+          ONLY: ${{ inputs.only }}
+          PROJECT: ${{ inputs.project }}
+          ONE_RUNNER: ${{ inputs.one-runner }}
+          REPO_NAME: ${{ github.event.repository.name }}
+        run: |
+          set -euo pipefail
+          project_version=$(sed -nE 's/^[[:space:]]+MARKETING_VERSION:[[:space:]]*"?([^"[:space:]]+)"?.*/\1/p' "$APP_DIR/project.yml" | awk 'NR == 1')
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            version="${GITHUB_REF_NAME#v}"
+          else
+            version="${INPUT_VERSION:-$project_version}"
+          fi
+          {
+            echo "version=$version"
+            echo "project_version=$project_version"
+            echo "project=${PROJECT:-$REPO_NAME.xcodeproj}"
+          } >> "$GITHUB_OUTPUT"
+          python3 - <<'PY'
+          import json
+          import os
+
+          repo = os.environ["REPO_NAME"]
+          only = os.environ["ONLY"].strip().lower()
+          lines = [line.split() for line in os.environ["TARGETS"].splitlines() if line.strip()]
+          if not lines:
+              lines = [[repo, "iOS"]]
+          chosen = []
+          for parts in lines:
+              bad = parts[1:2] not in (["iOS"], ["macOS"], ["tvOS"], ["visionOS"])
+              if len(parts) not in (2, 3) or bad or parts[2:] not in ([], ["optional"]):
+                  raise SystemExit(f"::error::Bad targets line {' '.join(parts)!r}: use 'Scheme Platform [optional]'")
+              if only in ("", "all", "both") or only == parts[1].lower():
+                  chosen.append(parts)
+          if not chosen:
+              raise SystemExit(f"::error::No target is for platform {only!r}")
+          # One job per target, or one job for them all.
+          jobs = [chosen] if os.environ["ONE_RUNNER"] == "true" else [[parts] for parts in chosen]
+          include = [
+              {
+                  "scheme": " + ".join(dict.fromkeys(parts[0] for parts in job)),
+                  "platform": " + ".join(dict.fromkeys(parts[1] for parts in job)),
+                  "optional": all(len(parts) == 3 for parts in job),
+                  "targets": "\n".join(" ".join(parts) for parts in job),
+                  "minutes": 60 * len(job),
+              }
+              for job in jobs
+          ]
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"matrix={json.dumps({'include': include})}\n")
+          print(json.dumps(include))
+          PY
+          echo "Version ${version}"
+
+      - name: Tag, project.yml and CHANGELOG.md agree, and the tag is on main
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          PROJECT_VERSION: ${{ steps.version.outputs.project_version }}
+        run: |
+          set -euo pipefail
+          status=0
+          if [ "$VERSION" != "$PROJECT_VERSION" ]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} doesn't match MARKETING_VERSION ${PROJECT_VERSION} in project.yml."
+            status=1
+          fi
+          if ! grep -Eq "^## \[${VERSION//./\\.}\] - [0-9]{4}-[0-9]{2}-[0-9]{2}\$" CHANGELOG.md; then
+            echo "::error::CHANGELOG.md has no dated '## [${VERSION}] - YYYY-MM-DD' section."
+            status=1
+          fi
+          git fetch --quiet origin main
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "::error::${GITHUB_REF_NAME} (${GITHUB_SHA}) isn't on main. Releases must be published from main."
+            status=1
+          fi
+          if [ "$status" -eq 0 ]; then
+            echo "${GITHUB_REF_NAME} matches project.yml and CHANGELOG.md, and is on main."
+          fi
+          exit "$status"
+
+  upload:
+    name: Archive and upload (${{ matrix.scheme }}, ${{ matrix.platform }})
+    needs: check
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: ${{ matrix.minutes }}
+    # An upload marked "optional" in targets can fail without failing the run.
+    continue-on-error: ${{ matrix.optional }}
+    concurrency:
+      group: testflight-${{ github.repository }}-${{ matrix.platform }}
+      cancel-in-progress: false
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.check.outputs.matrix) }}
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      BUILD_NUMBER: ${{ github.run_number }}
+      VERSION: ${{ needs.check.outputs.version }}
+      PROJECT: ${{ needs.check.outputs.project }}
+      # This job's "Scheme Platform [optional]" lines: one, or with one-runner
+      # all of them. Each step below goes through them in turn. A target that
+      # fails loses its archive, so the later steps skip it.
+      TARGETS: ${{ matrix.targets }}
+      SIGNING: ${{ inputs.archive-signing }}
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check secrets
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          for name in ASC_KEY_ID ASC_ISSUER_ID TEAM_ID ASC_KEY_P8; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Missing secret for $name. Set it as a BisMan-Catholic organization secret and call this workflow with 'secrets: inherit'."
+              exit 1
+            fi
+          done
+
+      - name: Write API key
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          KEY_PATH="$RUNNER_TEMP/AuthKey_${ASC_KEY_ID}.p8"
+          printf '%s' "$ASC_KEY_P8" > "$KEY_PATH"
+          echo "KEY_PATH=$KEY_PATH" >> "$GITHUB_ENV"
+
+      # Optional: a saved certificate (exported with its private key), so
+      # automatic signing uses it instead of making a new one.
+      - name: Install saved signing certificates
+        if: inputs.archive-signing == 'automatic'
+        env:
+          P12_BASE64: ${{ secrets.SIGNING_CERTIFICATES_P12 }}
+          P12_PASSWORD: ${{ secrets.SIGNING_CERTIFICATES_PASSWORD }}
+        run: |
+          if [ -z "$P12_BASE64" ]; then exit 0; fi
+          keychain="$RUNNER_TEMP/signing.keychain-db"
+          keychain_password=$(openssl rand -hex 24)
+          umask 077
+          printf '%s' "$P12_BASE64" | base64 --decode > "$RUNNER_TEMP/signing.p12"
+          security create-keychain -p "$keychain_password" "$keychain"
+          security set-keychain-settings -lut 21600 "$keychain"
+          security unlock-keychain -p "$keychain_password" "$keychain"
+          security import "$RUNNER_TEMP/signing.p12" -k "$keychain" -P "$P12_PASSWORD" -f pkcs12 -t cert -A
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$keychain_password" "$keychain" > /dev/null
+          # shellcheck disable=SC2046
+          security list-keychains -d user -s "$keychain" $(security list-keychains -d user | tr -d '"')
+          rm -f "$RUNNER_TEMP/signing.p12"
+          count=$(security find-identity -v -p codesigning "$keychain" | grep -c '"' || true)
+          echo "Installed $count signing identities"
+          if [ "$count" -eq 0 ]; then
+            echo "::error::SIGNING_CERTIFICATES_P12 holds no signing identity (export the certificate with its private key)."
+            exit 1
+          fi
+          echo "SIGNING_KEYCHAIN=$keychain" >> "$GITHUB_ENV"
+
+      - name: Install XcodeGen
+        run: command -v xcodegen >/dev/null || brew install xcodegen
+
+      - name: Generate project
+        run: xcodegen generate
+
+      - name: Note the signing certificates already on this runner
+        if: inputs.archive-signing == 'automatic'
+        run: security find-certificate -a -p > "$RUNNER_TEMP/certs-before.pem" 2>/dev/null || true
+
+      - name: Archive
+        run: |
+          set -o pipefail
+          if [ "$SIGNING" = ad-hoc ]; then
+            # Signed ad hoc (entitlements included), so no certificate is needed;
+            # the export below signs it with Apple's cloud-managed distribution
+            # certificate.
+            sign_args=(CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- AD_HOC_CODE_SIGNING_ALLOWED=YES PROVISIONING_PROFILE_SPECIFIER=)
+          elif [ "$SIGNING" = automatic ]; then
+            sign_args=(-allowProvisioningUpdates -authenticationKeyPath "$KEY_PATH"
+              -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+              CODE_SIGN_STYLE=Automatic)
+          else
+            echo "::error::archive-signing must be automatic or ad-hoc, not '$SIGNING'."
+            exit 1
+          fi
+          archived=0
+          while read -r scheme platform _ <&3; do
+            archive="$RUNNER_TEMP/$scheme-$platform.xcarchive"
+            if xcodebuild archive \
+              -project "$PROJECT" \
+              -scheme "$scheme" \
+              -configuration Release \
+              -destination "generic/platform=${platform}" \
+              -archivePath "$archive" \
+              "${sign_args[@]}" \
+              DEVELOPMENT_TEAM="$TEAM_ID" \
+              MARKETING_VERSION="$VERSION" \
+              CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
+              | xcbeautify --renderer github-actions; then
+              archived=$((archived + 1))
+            else
+              echo "::error::Couldn't archive $scheme for $platform."
+              rm -rf "$archive"
+            fi
+          done 3<<< "$TARGETS"
+          [ "$archived" -gt 0 ]
+
+      - name: Show the app's signed entitlements
+        run: |
+          for archive in "$RUNNER_TEMP"/*.xcarchive; do
+            app=$(find "$archive/Products/Applications" -maxdepth 1 -name '*.app' | head -1)
+            echo "$(basename "$archive" .xcarchive):"
+            codesign -d --entitlements - --xml "$app" | plutil -p - || true
+          done
+
+      - name: Check the Watch app is embedded
+        if: inputs.embedded-watch-app && contains(matrix.platform, 'iOS')
+        run: |
+          for archive in "$RUNNER_TEMP"/*-iOS.xcarchive; do
+            if [ ! -d "$archive" ]; then continue; fi
+            app=$(find "$archive/Products/Applications" -maxdepth 1 -name '*.app' | head -1)
+            ls "$app/Watch" "$app/PlugIns" || true
+            if [ -z "$(find "$app/Watch" -maxdepth 1 -name '*.app' 2>/dev/null)" ]; then
+              echo "::error::The Apple Watch app is missing from the archive."
+              rm -rf "$archive"
+            fi
+          done
+          # Stop here if that leaves nothing to upload.
+          [ -n "$(find "$RUNNER_TEMP" -maxdepth 1 -name '*.xcarchive')" ]
+
+      - name: Upload to App Store Connect
+        run: |
+          set -o pipefail
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>${TEAM_ID}</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>uploadSymbols</key><true/>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict>
+          </plist>
+          PLIST
+          uploaded=0
+          failed=0
+          while read -r scheme platform optional <&3; do
+            archive="$RUNNER_TEMP/$scheme-$platform.xcarchive"
+            if [ -d "$archive" ] && xcodebuild -exportArchive \
+              -archivePath "$archive" \
+              -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
+              -exportPath "$RUNNER_TEMP/export-$scheme-$platform" \
+              -allowProvisioningUpdates \
+              -authenticationKeyPath "$KEY_PATH" \
+              -authenticationKeyID "$ASC_KEY_ID" \
+              -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+              | xcbeautify --renderer github-actions; then
+              uploaded=$((uploaded + 1))
+              {
+                echo "### Uploaded ${scheme} ${VERSION} (${BUILD_NUMBER}) for ${platform}"
+                echo "It appears in TestFlight once Apple finishes processing it (usually 5 to 15 minutes)."
+                echo "To ship it, run **App Store Release** with version \`${VERSION}\` and build \`${BUILD_NUMBER}\`."
+              } >> "$GITHUB_STEP_SUMMARY"
+            elif [ -n "$optional" ]; then
+              echo "::warning::$scheme for $platform wasn't uploaded (it's optional)."
+            else
+              echo "::error::$scheme for $platform wasn't uploaded."
+              failed=1
+            fi
+          done 3<<< "$TARGETS"
+          [ "$failed" -eq 0 ] && [ "$uploaded" -gt 0 ]
+
+      # Xcode makes a new Apple Development certificate on every fresh runner,
+      # and Apple refuses new ones once the team reaches its limit ("Your
+      # account has reached the maximum number of certificates"). Revoke the
+      # team's certificates this job added to the runner's keychain, matched
+      # by serial number, so the next run can make its own. Their private keys
+      # die with the runner anyway. Never fails the job.
+      - name: Revoke this job's signing certificates
+        if: always() && env.KEY_PATH != '' && inputs.archive-signing == 'automatic'
+        continue-on-error: true
+        run: |
+          security find-certificate -a -p > "$RUNNER_TEMP/certs-after.pem" 2>/dev/null || true
+          ruby - "$RUNNER_TEMP/certs-before.pem" "$RUNNER_TEMP/certs-after.pem" <<'RUBY'
+          require "base64"
+          require "json"
+          require "net/http"
+          require "openssl"
+
+          def serials(path)
+            return [] unless File.exist?(path)
+            File.read(path).scan(/-----BEGIN CERTIFICATE-----.+?-----END CERTIFICATE-----/m)
+                .map { |pem| OpenSSL::X509::Certificate.new(pem) }
+                .select { |cert| cert.subject.to_a.any? { |name, value| name == "OU" && value == ENV.fetch("TEAM_ID") } }
+                .map { |cert| cert.serial.to_s(16).upcase.sub(/\A0+/, "") }
+          end
+
+          made = serials(ARGV[1]) - serials(ARGV[0])
+          if made.empty?
+            puts "This job made no new signing certificate."
+            exit 0
+          end
+
+          b64 = ->(s) { Base64.urlsafe_encode64(s, padding: false) }
+          now = Time.now.to_i
+          signing_input = [
+            b64.(JSON.generate(alg: "ES256", kid: ENV.fetch("ASC_KEY_ID"), typ: "JWT")),
+            b64.(JSON.generate(iss: ENV.fetch("ASC_ISSUER_ID"), iat: now, exp: now + 600, aud: "appstoreconnect-v1")),
+          ].join(".")
+          der = OpenSSL::PKey::EC.new(File.read(ENV.fetch("KEY_PATH"))).sign(OpenSSL::Digest.new("SHA256"), signing_input)
+          raw = OpenSSL::ASN1.decode(der).value.map { |n| n.value.to_s(2).rjust(32, "\x00".b) }.join
+          token = "#{signing_input}.#{b64.(raw)}"
+
+          api = Net::HTTP.new("api.appstoreconnect.apple.com", 443)
+          api.use_ssl = true
+          # List the team's certificates and match serials the same way, so a
+          # leading zero or letter case can't hide one.
+          res = api.request(Net::HTTP::Get.new("/v1/certificates?limit=200&fields[certificates]=serialNumber", "Authorization" => "Bearer #{token}"))
+          unless res.is_a?(Net::HTTPSuccess)
+            puts "::warning::Couldn't list the team's certificates (HTTP #{res.code}), so this job's certificate wasn't revoked. Revoke it by hand if certificates run out."
+            exit 0
+          end
+          listed = JSON.parse(res.body).fetch("data", []).to_h do |c|
+            [c.dig("attributes", "serialNumber").to_s.upcase.sub(/\A0+/, ""), c["id"]]
+          end
+          made.each do |serial|
+            id = listed[serial]
+            if id.nil?
+              puts "::warning::Couldn't find this job's certificate (serial #{serial}) in App Store Connect. Revoke it by hand if certificates run out."
+              next
+            end
+            del = api.request(Net::HTTP::Delete.new("/v1/certificates/#{id}", "Authorization" => "Bearer #{token}"))
+            if del.is_a?(Net::HTTPSuccess)
+              puts "Revoked this job's certificate (serial #{serial})."
+            else
+              puts "::warning::Couldn't revoke this job's certificate (serial #{serial}, HTTP #{del.code}). Revoke it by hand if certificates run out."
+            end
+          end
+          RUBY
+
+      - name: Remove API key and saved certificates
+        if: always()
+        run: |
+          rm -f "${KEY_PATH:-/nonexistent}"
+          if [ -n "${SIGNING_KEYCHAIN:-}" ]; then security delete-keychain "$SIGNING_KEYCHAIN" || true; fi

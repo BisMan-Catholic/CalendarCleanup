@@ -21,7 +21,7 @@ permissions:
 
 jobs:
   submit:
-    uses: BisMan-Catholic/.github/.github/workflows/app-store-release.yml@main
+    uses: ./.github/workflows/reusable-app-store-release.yml
     with:
       version: ${{ inputs.version }}
       build: ${{ inputs.build }}

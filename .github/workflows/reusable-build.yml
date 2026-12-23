@@ -1,0 +1,165 @@
+# Builds each "Scheme Platform" target with its tests, one job per scheme.
+# Called by build.yml. No signing and no secrets, so it also runs for pull
+# requests from forks.
+#
+# Copied from the organization's shared workflows, which a public repository
+# can't call while they're private. Fixes made there have to be copied here.
+
+name: Reusable build
+
+on:
+  workflow_call:
+    inputs:
+      targets:
+        description: >-
+          One "Scheme Platform" pair per line (platforms: iOS, macOS, watchOS,
+          tvOS, visionOS). Blank builds the scheme named after the repository for iOS.
+        type: string
+        default: ""
+      working-directory:
+        description: The folder with project.yml, when the app isn't at the top of the repository (for example ios).
+        type: string
+        default: "."
+      project:
+        description: The generated .xcodeproj, in working-directory. Default is <repository name>.xcodeproj.
+        type: string
+        default: ""
+      build-settings:
+        description: Extra build settings for every build and test, written as on the command line, for example SWIFT_ACTIVE_COMPILATION_CONDITIONS='$(inherited) FINANCEKIT'.
+        type: string
+        default: ""
+      swift-packages:
+        description: Space-separated Swift package paths (from the top of the repository) to `swift test`, on Linux and macOS.
+        type: string
+        default: ""
+      swift-image:
+        description: The Swift container image for the Linux package tests.
+        type: string
+        default: "swift:6.2"
+      runner:
+        description: The macOS runner with Xcode 27.
+        type: string
+        default: "xcode-27"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.repository }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  plan:
+    name: Plan
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      project: ${{ steps.plan.outputs.project }}
+      packages: ${{ steps.plan.outputs.packages }}
+    steps:
+      - name: Work out schemes and project
+        id: plan
+        env:
+          TARGETS: ${{ inputs.targets }}
+          PROJECT: ${{ inputs.project }}
+          PACKAGES: ${{ inputs.swift-packages }}
+          REPO_NAME: ${{ github.event.repository.name }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+
+          repo = os.environ["REPO_NAME"]
+          lines = [line.split() for line in os.environ["TARGETS"].splitlines() if line.strip()]
+          if not lines:
+              lines = [[repo, "iOS"]]
+          include = []
+          for parts in lines:
+              # A third word ("optional") only matters to TestFlight; Build always builds it.
+              if len(parts) not in (2, 3) or parts[1] not in ("iOS", "macOS", "watchOS", "tvOS", "visionOS"):
+                  raise SystemExit(f"::error::Bad targets line {' '.join(parts)!r}: use 'Scheme Platform'")
+              scheme, platform = parts[:2]
+              destination = "generic/platform=macOS" if platform == "macOS" else f"generic/platform={platform} Simulator"
+              include.append({"scheme": scheme, "platform": platform, "destination": destination})
+          include[0]["first"] = True
+          packages = os.environ["PACKAGES"].split()
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"matrix={json.dumps({'include': include})}\n")
+              out.write(f"project={os.environ['PROJECT'] or repo + '.xcodeproj'}\n")
+              out.write(f"packages={json.dumps(packages)}\n")
+          print(json.dumps(include, indent=2), packages)
+          PY
+
+  packages-linux:
+    name: Package tests (Linux, ${{ matrix.package }})
+    needs: plan
+    if: needs.plan.outputs.packages != '[]'
+    runs-on: ubuntu-latest
+    container: ${{ inputs.swift-image }}
+    strategy:
+      fail-fast: false
+      matrix:
+        package: ${{ fromJSON(needs.plan.outputs.packages) }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: swift test
+        env:
+          PACKAGE: ${{ matrix.package }}
+        run: swift test --package-path "$PACKAGE"
+
+  build:
+    name: Build (${{ matrix.scheme }})
+    needs: plan
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      PROJECT: ${{ needs.plan.outputs.project }}
+      SCHEME: ${{ matrix.scheme }}
+      DESTINATION: ${{ matrix.destination }}
+      SETTINGS: ${{ inputs.build-settings }}
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Show Xcode and SDKs
+        run: |
+          xcodebuild -version
+          echo "iOS SDK $(xcrun --sdk iphoneos --show-sdk-version), macOS SDK $(xcrun --sdk macosx --show-sdk-version)"
+
+      - name: Install XcodeGen
+        run: command -v xcodegen >/dev/null || brew install xcodegen
+
+      - name: Generate project
+        run: xcodegen generate
+
+      - name: Package tests (macOS)
+        if: matrix.first && needs.plan.outputs.packages != '[]'
+        working-directory: .
+        env:
+          PACKAGES: ${{ inputs.swift-packages }}
+        run: |
+          for package in $PACKAGES; do
+            echo "::group::$package"
+            swift test --package-path "$package"
+            echo "::endgroup::"
+          done
+
+      - name: Build app and tests
+        run: |
+          set -o pipefail
+          # Extra build settings are split the way the shell would, quotes and all.
+          eval "settings=($SETTINGS)"
+          xcodebuild build-for-testing \
+            -project "$PROJECT" \
+            -scheme "$SCHEME" \
+            -configuration Debug \
+            -destination "$DESTINATION" \
+            -derivedDataPath "$RUNNER_TEMP/dd" \
+            CODE_SIGNING_ALLOWED=NO \
+            "${settings[@]}" \
+            | xcbeautify --renderer github-actions || exit 1

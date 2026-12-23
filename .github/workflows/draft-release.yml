@@ -10,6 +10,6 @@ permissions:
 
 jobs:
   draft:
-    uses: BisMan-Catholic/.github/.github/workflows/app-draft-release.yml@main
+    uses: ./.github/workflows/reusable-draft-release.yml
     with:
       working-directory: CalendarCleanupApp

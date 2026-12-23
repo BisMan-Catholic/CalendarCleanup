@@ -1,0 +1,133 @@
+# Submits a build that's already in TestFlight for App Review, one platform at
+# a time, with the `fastlane release` lane. Called by app-store-release.yml.
+# Uses the "app-store" environment, so it can wait for an approval.
+#
+# Copied from the organization's shared workflows, which a public repository
+# can't call while they're private. Fixes made there have to be copied here.
+
+name: Reusable App Store release
+
+on:
+  workflow_call:
+    inputs:
+      version:
+        type: string
+        required: true
+      build:
+        type: string
+        default: ""
+      auto_release:
+        type: boolean
+        default: false
+      platforms:
+        description: Space-separated App Store Connect platforms the app has (iOS, macOS, visionOS). iOS includes a Watch app.
+        type: string
+        default: "iOS"
+      only:
+        description: Submit just this platform. Blank or "all" submits every one.
+        type: string
+        default: ""
+      runner:
+        description: Any macOS runner; Xcode isn't needed to submit.
+        type: string
+        default: "xcode-27"
+    secrets:
+      ASC_KEY_ID:
+        required: false
+      ASC_ISSUER_ID:
+        required: false
+      ASC_KEY_P8:
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    name: Plan
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - name: Work out platforms
+        id: plan
+        env:
+          PLATFORMS: ${{ inputs.platforms }}
+          ONLY: ${{ inputs.only }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+
+          lanes = {"ios": "ios", "macos": "osx", "visionos": "xros"}
+          only = os.environ["ONLY"].strip().lower()
+          include = []
+          for platform in os.environ["PLATFORMS"].split():
+              lane = lanes.get(platform.lower())
+              if not lane:
+                  raise SystemExit(f"::error::Unknown platform {platform!r} (use iOS, macOS, visionOS)")
+              if only in ("", "all", "both") or only == platform.lower():
+                  include.append({"platform": platform, "fastlane": lane})
+          if not include:
+              raise SystemExit(f"::error::No platform matches {only!r}")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"matrix={json.dumps({'include': include})}\n")
+          PY
+
+  submit:
+    name: Submit for review (${{ matrix.platform }})
+    needs: plan
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 30
+    environment: app-store
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+      VERSION: ${{ inputs.version }}
+      BUILD: ${{ inputs.build }}
+      AUTO_RELEASE: ${{ inputs.auto_release }}
+      APP_NAME: ${{ github.event.repository.name }}
+      PLATFORM: ${{ matrix.platform }}
+      LANE_PLATFORM: ${{ matrix.fastlane }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check the version
+        run: |
+          if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Version '$VERSION' isn't X.Y.Z."
+            exit 1
+          fi
+          if ! grep -Eq "^## \[${VERSION//./\\.}\] - [0-9]{4}-[0-9]{2}-[0-9]{2}\$" CHANGELOG.md; then
+            echo "::error::CHANGELOG.md has no dated section for ${VERSION}. Release it (draft, publish, TestFlight) first."
+            exit 1
+          fi
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+          bundler-cache: true
+
+      - name: Submit to App Review
+        run: |
+          bundle exec fastlane release \
+            platform:"$LANE_PLATFORM" \
+            version:"$VERSION" \
+            build:"$BUILD" \
+            auto_release:"$AUTO_RELEASE"
+
+      - name: Summary
+        run: |
+          {
+            echo "### Submitted ${APP_NAME} ${VERSION} (${PLATFORM}) for review"
+            if [ "$AUTO_RELEASE" = "true" ]; then
+              echo "It goes live automatically once approved."
+            else
+              echo "Once approved, release it from App Store Connect."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"

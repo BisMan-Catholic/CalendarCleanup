@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   build:
-    uses: BisMan-Catholic/.github/.github/workflows/app-build.yml@main
+    uses: ./.github/workflows/reusable-build.yml
     with:
       targets: |
         CalendarCleanup macOS
